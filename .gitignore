@@ -1,0 +1,6 @@
+node_modules
+dist
+.DS_Store
+
+# Backups hold your food log. Never publish them.
+food-tracker-*.json

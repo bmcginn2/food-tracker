@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Food tracker</title>
+    <meta name="apple-mobile-web-app-title" content="Food" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <p id="status" role="status">Loading…</p>
+
+    <main id="today-screen" hidden>
+      <div class="day-bar">
+        <button id="day-previous" type="button" aria-label="Previous day">‹</button>
+        <h1 id="day-title">Today</h1>
+        <button id="day-next" type="button" aria-label="Next day">›</button>
+      </div>
+
+      <div class="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-track" cx="60" cy="60" r="52" />
+          <circle id="ring-fill" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" />
+        </svg>
+        <div class="ring-text"><strong id="ring-eaten">0</strong><span id="ring-goal"></span></div>
+      </div>
+      <p id="ring-left" class="total"></p>
+      <ul id="bars"></ul>
+
+      <div class="actions-row">
+        <button id="log-item" type="button" class="primary">Log food or recipe</button>
+        <button id="log-quick" type="button">Quick entry</button>
+      </div>
+      <h2>Eaten</h2>
+      <p id="entries-empty">Nothing logged yet.</p>
+      <ul id="entries"></ul>
+    </main>
+
+    <main id="settings-screen" hidden>
+      <h1>Settings</h1>
+      <h2>Daily goals</h2>
+      <form id="goal-form">
+        <label>Calories <input name="calories" type="number" step="any" min="0" inputmode="decimal" required /></label>
+        <label>Protein (g) <input name="protein" type="number" step="any" min="0" inputmode="decimal" required /></label>
+        <label>Carbs (g) <input name="carbs" type="number" step="any" min="0" inputmode="decimal" required /></label>
+        <label>Fat (g) <input name="fat" type="number" step="any" min="0" inputmode="decimal" required /></label>
+        <label>Fiber (g) <input name="fiber" type="number" step="any" min="0" inputmode="decimal" required /></label>
+        <label>Sugar limit (g) <input name="sugar" type="number" step="any" min="0" inputmode="decimal" required /></label>
+        <p id="goal-math" class="wide"></p>
+        <button class="wide primary">Save goals</button>
+        <p id="goal-message" class="wide" role="status"></p>
+      </form>
+
+      <h2>Backup</h2>
+      <p>Your data exists only on this device. Save a copy regularly.</p>
+      <button id="backup-save" type="button">Save a backup</button>
+      <label class="file">Restore from a backup <input id="backup-file" type="file" accept=".json,application/json" /></label>
+      <p id="backup-message" role="status"></p>
+    </main>
+
+    <main id="library-screen" hidden>
+      <h1>Library</h1>
+      <h2>Recipes, per serving</h2>
+      <button id="add-recipe" type="button">Add a recipe</button>
+      <div id="recipes"></div>
+
+      <h2>Foods</h2>
+      <button id="add-food" type="button">Add a food from its label</button>
+      <div class="controls">
+        <label>Search <input id="search" type="search" autocomplete="off" /></label>
+        <label>Grams <input id="grams" type="number" inputmode="decimal" min="1" value="100" /></label>
+      </div>
+      <p id="food-status"></p>
+      <ul id="results"></ul>
+    </main>
+
+    <main id="recipe-screen" hidden>
+      <h1 id="recipe-title">Add a recipe</h1>
+      <form id="recipe-form">
+        <label class="wide">Name <input name="name" autocomplete="off" /></label>
+        <label>Servings in the batch <input name="servings" type="number" step="any" min="0" inputmode="decimal" value="4" /></label>
+        <label>Cooked weight, g (optional) <input name="cookedGrams" type="number" step="any" min="0" inputmode="decimal" /></label>
+
+        <h2 class="wide">Ingredients, whole batch</h2>
+        <label class="wide">Paste or type them, one per line
+          <textarea id="recipe-paste" rows="5" placeholder="800 g ground beef, 90% lean, raw&#10;Onion, raw: 200g&#10;2 large eggs&#10;1 cup white rice, dry"></textarea>
+        </label>
+        <button id="recipe-read" type="button">Read ingredients</button>
+        <button id="recipe-add-row" type="button">Add one by search</button>
+        <ul id="recipe-rows" class="wide"></ul>
+        <p id="recipe-total" class="wide total" role="status"></p>
+
+        <label class="wide">Seasonings, not counted (optional) <input name="seasonings" /></label>
+        <label class="wide">Steps, one per line (optional) <textarea name="steps" rows="5"></textarea></label>
+        <label class="wide">Storage (optional) <input name="storage" /></label>
+        <p id="recipe-message" class="wide problem" role="alert"></p>
+        <button id="recipe-cancel" type="button">Cancel</button>
+        <button>Save recipe</button>
+      </form>
+    </main>
+
+    <dialog id="pick-dialog" aria-label="Find a food">
+      <label>Find a food <input id="pick-search" type="search" autocomplete="off" /></label>
+      <div id="pick-recipes-section" hidden>
+        <h2>Your recipes</h2>
+        <ul id="pick-recipes" class="options"></ul>
+      </div>
+      <h2>Your foods</h2>
+      <p id="pick-mine-empty" hidden>No matches.</p>
+      <ul id="pick-mine" class="options"></ul>
+      <h2>USDA foods</h2>
+      <p id="pick-usda-message" role="status"></p>
+      <ul id="pick-usda" class="options"></ul>
+      <div class="actions">
+        <button id="pick-cancel" type="button">Cancel</button>
+        <button id="pick-manual" type="button">Enter from label</button>
+      </div>
+    </dialog>
+
+    <dialog id="food-dialog" aria-label="Add a food">
+      <form id="food-form">
+        <h2 class="wide">Add a food</h2>
+        <p id="food-message" class="wide" role="status"></p>
+        <label class="wide">Name <input name="name" autocomplete="off" required /></label>
+        <label>Category <select name="category"></select></label>
+        <label>Serving (g) <input name="serving" type="number" step="any" min="0.1" required /></label>
+        <label>Calories <input name="calories" type="number" step="any" min="0" required /></label>
+        <label>Protein (g) <input name="protein" type="number" step="any" min="0" required /></label>
+        <label>Carbs (g) <input name="carbs" type="number" step="any" min="0" required /></label>
+        <label>Fat (g) <input name="fat" type="number" step="any" min="0" required /></label>
+        <label>Fiber (g) <input name="fiber" type="number" step="any" min="0" /></label>
+        <label>Sugar (g) <input name="sugar" type="number" step="any" min="0" /></label>
+        <label>Sodium (mg) <input name="sodium" type="number" step="any" min="0" /></label>
+        <span></span>
+        <button id="food-cancel" type="button">Cancel</button>
+        <button>Save food</button>
+      </form>
+    </dialog>
+
+    <dialog id="amount-dialog" aria-labelledby="amount-title">
+      <form id="amount-form">
+        <h2 id="amount-title" class="wide"></h2>
+        <label>Amount <input id="amount-quantity" type="number" step="any" min="0" inputmode="decimal" /></label>
+        <label>Unit <select id="amount-unit"></select></label>
+        <p id="amount-preview" class="wide total" role="status"></p>
+        <p id="amount-message" class="wide problem" role="alert"></p>
+        <button id="amount-cancel" type="button">Cancel</button>
+        <button class="primary">Log it</button>
+      </form>
+    </dialog>
+
+    <dialog id="quick-dialog" aria-label="Quick entry">
+      <form id="quick-form">
+        <h2 class="wide">Quick entry</h2>
+        <p class="wide">Totals for everything you ate. Not saved to your foods. Blank protein, carbs or fat counts as 0.</p>
+        <label class="wide">What was it? <input name="name" autocomplete="off" required /></label>
+        <label class="wide">Calories <input name="calories" type="number" step="any" min="0" inputmode="decimal" required /></label>
+        <label>Protein (g) <input name="protein" type="number" step="any" min="0" inputmode="decimal" /></label>
+        <label>Carbs (g) <input name="carbs" type="number" step="any" min="0" inputmode="decimal" /></label>
+        <label>Fat (g) <input name="fat" type="number" step="any" min="0" inputmode="decimal" /></label>
+        <label>Fiber (g) <input name="fiber" type="number" step="any" min="0" inputmode="decimal" /></label>
+        <label>Sugar (g) <input name="sugar" type="number" step="any" min="0" inputmode="decimal" /></label>
+        <label>Sodium (mg) <input name="sodium" type="number" step="any" min="0" inputmode="decimal" /></label>
+        <p id="quick-message" class="wide problem" role="alert"></p>
+        <button id="quick-cancel" type="button">Cancel</button>
+        <button class="primary">Log it</button>
+      </form>
+    </dialog>
+
+    <nav id="nav" aria-label="Screens" hidden>
+      <button id="nav-today" type="button">Today</button>
+      <button id="nav-library" type="button">Library</button>
+      <button id="nav-settings" type="button">Settings</button>
+    </nav>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

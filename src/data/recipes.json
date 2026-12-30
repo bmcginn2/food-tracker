@@ -1,0 +1,270 @@
+[
+  {
+    "id": "beef-and-bean-chilli",
+    "name": "Beef and bean chilli",
+    "servings": 4,
+    "ingredients": [
+      {"foodId": "ground-beef-90-raw", "grams": 800},
+      {"foodId": "kidney-beans-canned", "grams": 600},
+      {"foodId": "tomatoes-diced-canned", "grams": 800},
+      {"foodId": "onion-raw", "grams": 200},
+      {"foodId": "bell-pepper-red-raw", "grams": 300},
+      {"foodId": "white-rice-cooked", "grams": 800},
+      {"foodId": "greek-yogurt-nonfat", "grams": 160},
+      {"foodId": "olive-oil", "grams": 20}
+    ],
+    "seasonings": "Chilli powder, cumin, garlic powder, salt, pepper",
+    "storage": "Stovetop; freezes well",
+    "steps": [
+      "Brown the ground beef in a large pot; drain excess fat if needed.",
+      "Add onion and pepper and cook until softened. Stir in chilli powder, cumin and garlic.",
+      "Add tomatoes and drained kidney beans. Simmer 20-30 minutes, stirring occasionally; add a splash of water if too thick.",
+      "Cook rice separately. Portion chilli over rice and add Greek yogurt when serving."
+    ]
+  },
+  {
+    "id": "turkey-taco-bowls",
+    "name": "Turkey taco bowls",
+    "servings": 4,
+    "ingredients": [
+      {"foodId": "ground-turkey-93-raw", "grams": 800},
+      {"foodId": "white-rice-cooked", "grams": 800},
+      {"foodId": "black-beans-cooked", "grams": 400},
+      {"foodId": "corn-canned", "grams": 300},
+      {"foodId": "salsa", "grams": 240},
+      {"foodId": "cheddar", "grams": 100},
+      {"foodId": "greek-yogurt-nonfat", "grams": 160},
+      {"foodId": "olive-oil", "grams": 20}
+    ],
+    "seasonings": "Taco seasoning; lime; salt and pepper",
+    "storage": "Stovetop; components freeze well",
+    "steps": [
+      "Brown the ground turkey in a skillet with taco seasoning.",
+      "Add drained black beans and corn; heat through. Add a splash of water if the mixture is dry.",
+      "Serve over cooked rice with salsa, shredded cheddar and Greek yogurt."
+    ]
+  },
+  {
+    "id": "turkey-spaghetti-bolognese",
+    "name": "Turkey spaghetti bolognese",
+    "servings": 4,
+    "ingredients": [
+      {"foodId": "ground-turkey-93-raw", "grams": 800},
+      {"foodId": "pasta-dry", "grams": 440},
+      {"foodId": "marinara-sauce", "grams": 800},
+      {"foodId": "onion-raw", "grams": 160},
+      {"foodId": "parmesan-grated", "grams": 60},
+      {"foodId": "olive-oil", "grams": 20},
+      {"foodId": "garlic-raw", "grams": 20}
+    ],
+    "seasonings": "Italian seasoning, salt, pepper",
+    "storage": "Stovetop; sauce freezes well",
+    "steps": [
+      "Cook spaghetti in salted water until just al dente; reserve a little pasta water.",
+      "Brown the ground turkey with onion and garlic. Add marinara and Italian seasoning; simmer 10-15 minutes.",
+      "Toss pasta with sauce, loosening with reserved pasta water as needed. Portion and finish with parmesan."
+    ]
+  },
+  {
+    "id": "beef-shepherds-pie",
+    "name": "Beef shepherd's pie",
+    "servings": 4,
+    "ingredients": [
+      {"foodId": "ground-beef-90-raw", "grams": 800},
+      {"foodId": "potato-raw", "grams": 1800},
+      {"foodId": "peas-and-carrots-frozen", "grams": 400},
+      {"foodId": "onion-raw", "grams": 200},
+      {"foodId": "beef-broth", "grams": 400},
+      {"foodId": "greek-yogurt-nonfat", "grams": 200},
+      {"foodId": "milk-2-percent", "grams": 120},
+      {"foodId": "olive-oil", "grams": 20},
+      {"foodId": "worcestershire-sauce", "grams": 32}
+    ],
+    "seasonings": "Thyme, garlic powder, salt, pepper",
+    "storage": "Bake; freezes well",
+    "steps": [
+      "Boil potatoes until tender. Drain and mash with Greek yogurt, milk, salt and pepper.",
+      "Brown ground beef with onion. Add peas and carrots, beef stock and Worcestershire; simmer until the mixture thickens slightly.",
+      "Spread the beef mixture in a baking dish and top with mashed potato.",
+      "Bake at 400 F / 200 C for about 20-25 minutes until bubbling and lightly browned. Divide into four portions."
+    ]
+  },
+  {
+    "id": "chicken-tikka-style-curry",
+    "name": "Chicken tikka-style curry",
+    "servings": 4,
+    "ingredients": [
+      {"foodId": "chicken-breast-raw", "grams": 880},
+      {"foodId": "white-rice-cooked", "grams": 1400},
+      {"foodId": "tomatoes-crushed-canned", "grams": 720},
+      {"foodId": "greek-yogurt-nonfat", "grams": 400},
+      {"foodId": "onion-raw", "grams": 200},
+      {"foodId": "olive-oil", "grams": 32},
+      {"foodId": "spinach-frozen", "grams": 200}
+    ],
+    "seasonings": "Curry powder, cumin, paprika, garlic, ginger, salt",
+    "storage": "Stovetop; freezes well (rice separately)",
+    "steps": [
+      "Cook basmati rice separately.",
+      "Cook diced chicken in olive oil in a large skillet until browned and cooked through.",
+      "Add onion and curry spices; cook briefly. Stir in crushed tomatoes and simmer 8-10 minutes.",
+      "Lower the heat and stir in Greek yogurt and spinach. Warm gently without boiling hard. Serve over rice."
+    ]
+  },
+  {
+    "id": "chicken-fajita-bowls",
+    "name": "Chicken fajita bowls",
+    "servings": 4,
+    "ingredients": [
+      {"foodId": "chicken-breast-raw", "grams": 880},
+      {"foodId": "white-rice-cooked", "grams": 1000},
+      {"foodId": "bell-pepper-red-raw", "grams": 400},
+      {"foodId": "onion-raw", "grams": 200},
+      {"foodId": "black-beans-cooked", "grams": 520},
+      {"foodId": "salsa", "grams": 200},
+      {"foodId": "avocado", "grams": 160},
+      {"foodId": "olive-oil", "grams": 20}
+    ],
+    "seasonings": "Fajita seasoning, lime, salt and pepper",
+    "storage": "Stovetop; freeze chicken/rice/beans",
+    "steps": [
+      "Season chicken with fajita seasoning and cook in a skillet until browned and cooked through; slice or dice.",
+      "Cook peppers and onion in the same pan until softened.",
+      "Build bowls with rice, black beans, chicken, peppers and onion.",
+      "Add salsa and avocado when serving; keep avocado separate for freezer portions."
+    ]
+  },
+  {
+    "id": "teriyaki-chicken-bowls",
+    "name": "Teriyaki chicken bowls",
+    "servings": 4,
+    "ingredients": [
+      {"foodId": "chicken-thigh-raw", "grams": 880},
+      {"foodId": "white-rice-cooked", "grams": 1200},
+      {"foodId": "broccoli-frozen", "grams": 600},
+      {"foodId": "edamame-frozen", "grams": 300},
+      {"foodId": "teriyaki-sauce", "grams": 180},
+      {"foodId": "sesame-seeds", "grams": 20},
+      {"foodId": "sesame-oil", "grams": 12}
+    ],
+    "seasonings": "Garlic, ginger, black pepper",
+    "storage": "Stovetop; freeze chicken/rice separately",
+    "steps": [
+      "Cook rice separately. Steam or microwave broccoli until just tender.",
+      "Cook chicken thigh pieces in a skillet until browned and cooked through.",
+      "Add teriyaki sauce, garlic and ginger; simmer briefly until the chicken is coated.",
+      "Serve with rice, broccoli and edamame. Finish with sesame seeds and a small amount of sesame oil."
+    ]
+  },
+  {
+    "id": "creamy-chicken-and-spinach-pasta",
+    "name": "Creamy chicken and spinach pasta",
+    "servings": 4,
+    "ingredients": [
+      {"foodId": "chicken-breast-raw", "grams": 800},
+      {"foodId": "pasta-dry", "grams": 440},
+      {"foodId": "spinach-frozen", "grams": 400},
+      {"foodId": "greek-yogurt-nonfat", "grams": 400},
+      {"foodId": "parmesan-grated", "grams": 80},
+      {"foodId": "olive-oil", "grams": 32},
+      {"foodId": "garlic-raw", "grams": 20}
+    ],
+    "seasonings": "Italian seasoning, black pepper, pasta water",
+    "storage": "Stovetop; best refrigerated, pasta softens when frozen",
+    "steps": [
+      "Cook pasta until just al dente; reserve some pasta water.",
+      "Cook diced chicken in olive oil until browned and cooked through. Add garlic and spinach.",
+      "Remove the pan from direct heat. Stir Greek yogurt with a splash of pasta water, then add to the chicken and spinach.",
+      "Toss with pasta and parmesan. Avoid boiling after adding yogurt to reduce splitting."
+    ]
+  },
+  {
+    "id": "italian-sausage-and-white-bean-pasta",
+    "name": "Italian sausage and white bean pasta",
+    "servings": 4,
+    "ingredients": [
+      {"foodId": "turkey-sausage-raw", "grams": 600},
+      {"foodId": "pasta-dry", "grams": 400},
+      {"foodId": "white-beans-canned", "grams": 600},
+      {"foodId": "tomatoes-crushed-canned", "grams": 720},
+      {"foodId": "parmesan-grated", "grams": 60},
+      {"foodId": "olive-oil", "grams": 12},
+      {"foodId": "onion-raw", "grams": 120}
+    ],
+    "seasonings": "Garlic, Italian seasoning, chilli flakes",
+    "storage": "Stovetop; freezes reasonably well",
+    "steps": [
+      "Cook pasta until al dente; reserve a little pasta water.",
+      "Remove sausage from casings if needed and brown in a skillet, breaking it into small pieces.",
+      "Add onion and garlic; cook until softened. Stir in crushed tomatoes and drained cannellini beans.",
+      "Simmer 10-15 minutes, toss with pasta and loosen with pasta water. Finish with parmesan."
+    ]
+  },
+  {
+    "id": "chicken-and-egg-fried-rice",
+    "name": "Chicken and egg fried rice",
+    "servings": 4,
+    "ingredients": [
+      {"foodId": "chicken-breast-raw", "grams": 720},
+      {"foodId": "white-rice-cooked", "grams": 1400},
+      {"foodId": "egg-raw", "grams": 400},
+      {"foodId": "peas-and-carrots-frozen", "grams": 400},
+      {"foodId": "soy-sauce", "grams": 80},
+      {"foodId": "sesame-oil", "grams": 20},
+      {"foodId": "olive-oil", "grams": 12}
+    ],
+    "seasonings": "Garlic, ginger, black pepper",
+    "storage": "Stovetop; refrigerate promptly; freezes adequately",
+    "steps": [
+      "Use chilled, previously cooked rice for the best texture. Break up clumps before cooking.",
+      "Cook chicken pieces in a hot skillet with a little oil until cooked through; set aside.",
+      "Scramble eggs in the pan, then add peas and carrots and cook until hot.",
+      "Add rice, chicken and soy sauce. Stir-fry until steaming hot throughout; finish with sesame oil, garlic and ginger."
+    ]
+  },
+  {
+    "id": "peanut-chicken-noodles",
+    "name": "Peanut chicken noodles",
+    "servings": 4,
+    "ingredients": [
+      {"foodId": "chicken-breast-raw", "grams": 880},
+      {"foodId": "egg-noodles-dry", "grams": 480},
+      {"foodId": "peanut-butter", "grams": 120},
+      {"foodId": "soy-sauce", "grams": 80},
+      {"foodId": "broccoli-frozen", "grams": 600},
+      {"foodId": "olive-oil", "grams": 20},
+      {"foodId": "lime-juice", "grams": 40}
+    ],
+    "seasonings": "Garlic, ginger, chilli flakes; loosen sauce with water",
+    "storage": "Stovetop; sauce may thicken after chilling",
+    "steps": [
+      "Cook noodles according to package directions; reserve a mug of cooking water.",
+      "Cook chicken pieces in a skillet until browned and cooked through. Add broccoli and cook until tender-crisp.",
+      "Whisk peanut butter, soy sauce, lime juice, garlic and ginger with warm water until pourable.",
+      "Add drained noodles and sauce to the pan; toss well. Add cooking water a little at a time to loosen."
+    ]
+  },
+  {
+    "id": "beef-and-lentil-stew",
+    "name": "Beef and lentil stew",
+    "servings": 4,
+    "ingredients": [
+      {"foodId": "ground-beef-90-raw", "grams": 880},
+      {"foodId": "lentils-cooked", "grams": 720},
+      {"foodId": "potato-raw", "grams": 1200},
+      {"foodId": "onion-raw", "grams": 160},
+      {"foodId": "tomatoes-diced-canned", "grams": 600},
+      {"foodId": "beef-broth", "grams": 600},
+      {"foodId": "carrot-raw", "grams": 400},
+      {"foodId": "olive-oil", "grams": 12}
+    ],
+    "seasonings": "Thyme, garlic, bay leaf, salt and pepper",
+    "storage": "Stovetop; freezes well",
+    "steps": [
+      "Brown ground beef in a large pot. Add onion and carrot; cook until softened.",
+      "Stir in diced tomatoes, cooked lentils, potatoes, beef stock, thyme and bay leaf.",
+      "Bring to a boil, then reduce to a simmer. Cook 20-30 minutes, until potatoes are tender and the stew thickens.",
+      "Remove bay leaf, adjust seasoning and divide into four portions."
+    ]
+  }
+]
