@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Food tracker</title>
+    <meta name="apple-mobile-web-app-title" content="Food" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="./icon-192.png?v=3" />
+    <link rel="apple-touch-icon" href="./icon-180.png?v=3" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Shared drawings: icons, and the color blend on the calorie ring -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <linearGradient id="ring-colors" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#9d63ff" /><stop offset="1" stop-color="#6202fd" />
+      </linearGradient>
+      <symbol id="icon-home" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></symbol>
+      <symbol id="icon-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></symbol>
+      <symbol id="icon-history" viewBox="0 0 24 24"><path d="M5.5 19v-6M12 19V5M18.5 19v-9" /></symbol>
+      <symbol id="icon-pantry" viewBox="0 0 24 24"><path d="M7 8.5h10a2 2 0 0 1 2 2V18a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18v-7.5a2 2 0 0 1 2-2ZM8 4h8v4.5H8ZM5 14h14" /></symbol>
+      <symbol id="icon-library" viewBox="0 0 24 24"><path d="M12 7c-2-1.5-4.5-2-8-2v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V5c-3.5 0-6 .5-8 2Zm0 0v13" /></symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 8h8m4 0h4M4 16h4m4 0h8" /><circle cx="14" cy="8" r="2" /><circle cx="10" cy="16" r="2" /></symbol>
+    </svg>
+
+    <p id="status" role="status">Loading…</p>
+
+    <main id="home-screen" hidden>
+      <div id="moon" aria-hidden="true">
+        <canvas id="moon-canvas"></canvas>
+        <svg class="stars" viewBox="-130 -120 260 240">
+          <circle cx="-118" cy="-84" r="1.3" /><circle cx="112" cy="-96" r="0.9" /><circle cx="122" cy="52" r="1.3" />
+          <circle cx="-122" cy="66" r="0.8" /><circle cx="-98" cy="104" r="1" /><circle cx="94" cy="108" r="0.7" />
+          <circle cx="-76" cy="-108" r="0.6" /><circle cx="126" cy="-20" r="0.6" />
+        </svg>
+      </div>
+      <h1 id="vibe-words" role="status"></h1>
+      <div id="vibe" aria-hidden="true"><div class="vibe-fill"></div><div class="vibe-moon"></div></div>
+
+      <div class="choices">
+        <button type="button" class="primary choice-main" data-open="today"><svg class="icon" aria-hidden="true"><use href="#icon-today" /></svg>Today</button>
+        <button type="button" data-open="history"><svg class="icon" aria-hidden="true"><use href="#icon-history" /></svg>History</button>
+        <button type="button" data-open="pantry"><svg class="icon" aria-hidden="true"><use href="#icon-pantry" /></svg>Pantry</button>
+        <button type="button" data-open="library"><svg class="icon" aria-hidden="true"><use href="#icon-library" /></svg>Library</button>
+        <button type="button" data-open="settings"><svg class="icon" aria-hidden="true"><use href="#icon-settings" /></svg>Goals</button>
+      </div>
+
+      <button id="quote" type="button" class="plain" title="Show another">
+        <span id="quote-text"></span>
+        <span id="quote-author"></span>
+      </button>
+    </main>
+
+    <main id="today-screen" hidden>
+      <div class="day-bar">
+        <button id="day-previous" type="button" aria-label="Previous day">‹</button>
+        <h1 id="day-title">Today</h1>
+        <button id="day-next" type="button" aria-label="Next day">›</button>
+      </div>
+
+      <div id="today-progress"></div>
+
+      <div class="actions-row">
+        <button id="log-item" type="button" class="primary">Log food or recipe</button>
+        <button id="log-quick" type="button" class="silver">Quick entry</button>
+      </div>
+      <h2>Eaten</h2>
+      <p id="entries-empty">Nothing logged yet.</p>
+      <ul id="entries"></ul>
+    </main>
+
+    <main id="history-screen" hidden>
+      <div class="switch" role="group" aria-label="Period">
+        <button id="view-week" type="button">Week</button>
+        <button id="view-month" type="button">Month</button>
+        <button id="view-all" type="button">All time</button>
+      </div>
+      <div class="day-bar">
+        <button id="period-previous" type="button" aria-label="Previous">‹</button>
+        <h1 id="period-title"></h1>
+        <button id="period-next" type="button" aria-label="Next">›</button>
+      </div>
+      <div id="history-body"></div>
+    </main>
+
+    <main id="pantry-screen" hidden>
+      <div class="title-bar">
+        <h1>Grocery list</h1>
+        <button id="plan-open" type="button" class="primary round" aria-label="Add recipes to the grocery list">+</button>
+      </div>
+      <p id="grocery-empty">Tap + to pick recipes, and your list fills itself in.</p>
+      <div id="grocery" hidden>
+        <ul id="grocery-items"></ul>
+        <button id="grocery-add" type="button">Add another item</button>
+        <details id="grocery-skipped">
+          <summary>Not buying</summary>
+          <ul id="grocery-skipped-items"></ul>
+        </details>
+        <div class="actions-row even">
+          <button id="grocery-discard" type="button">Discard list</button>
+          <button id="grocery-bought" type="button" class="primary">Add to pantry</button>
+        </div>
+      </div>
+
+      <h2>In your pantry</h2>
+      <button id="pantry-add" type="button">Add food to pantry</button>
+      <p id="pantry-empty">Nothing here yet.</p>
+      <ul id="pantry-items"></ul>
+    </main>
+
+    <main id="settings-screen" hidden>
+      <h1>Daily goals</h1>
+      <form id="goal-form">
+        <label>Calories <input name="calories" type="number" step="any" min="0" inputmode="decimal" required /></label>
+        <label>Protein (g) <input name="protein" type="number" step="any" min="0" inputmode="decimal" required /></label>
+        <label>Carbs (g) <input name="carbs" type="number" step="any" min="0" inputmode="decimal" required /></label>
+        <label>Fat (g) <input name="fat" type="number" step="any" min="0" inputmode="decimal" required /></label>
+        <label>Fiber (g) <input name="fiber" type="number" step="any" min="0" inputmode="decimal" required /></label>
+        <label>Sugar limit (g) <input name="sugar" type="number" step="any" min="0" inputmode="decimal" required /></label>
+        <p id="goal-math" class="wide"></p>
+        <button class="wide primary">Save goals</button>
+        <p id="goal-message" class="wide" role="status"></p>
+      </form>
+
+      <h2>Backup</h2>
+      <p>Your data exists only on this device. Save a copy regularly.</p>
+      <button id="backup-save" type="button">Save a backup</button>
+      <label class="file">Restore from a backup <input id="backup-file" type="file" accept=".json,application/json" /></label>
+      <p id="backup-message" role="status"></p>
+    </main>
+
+    <main id="library-screen" hidden>
+      <h1>Library</h1>
+      <h2>Recipes, per serving</h2>
+      <button id="add-recipe" type="button">Add a recipe</button>
+      <div id="recipes"></div>
+
+      <h2>Foods</h2>
+      <button id="add-food" type="button">Add a food from its label</button>
+      <div class="controls">
+        <label>Search <input id="search" type="search" autocomplete="off" /></label>
+        <label>Grams <input id="grams" type="number" inputmode="decimal" min="1" value="100" /></label>
+      </div>
+      <p id="food-status"></p>
+      <ul id="results"></ul>
+    </main>
+
+    <main id="recipe-screen" hidden>
+      <h1 id="recipe-title">Add a recipe</h1>
+      <form id="recipe-form">
+        <label class="wide">Name <input name="name" autocomplete="off" /></label>
+        <label>Servings in the batch <input name="servings" type="number" step="any" min="0" inputmode="decimal" value="4" /></label>
+        <label>Cooked weight, g (optional) <input name="cookedGrams" type="number" step="any" min="0" inputmode="decimal" /></label>
+
+        <h2 class="wide">Ingredients, whole batch</h2>
+        <label class="wide">Paste or type them, one per line
+          <textarea id="recipe-paste" rows="5" placeholder="800 g ground beef, 90% lean, raw&#10;Onion, raw: 200g&#10;2 large eggs&#10;1 cup white rice, dry"></textarea>
+        </label>
+        <button id="recipe-read" type="button">Read ingredients</button>
+        <button id="recipe-add-row" type="button">Add one by search</button>
+        <ul id="recipe-rows" class="wide"></ul>
+        <p id="recipe-total" class="wide total" role="status"></p>
+
+        <label class="wide">Seasonings, not counted (optional) <input name="seasonings" /></label>
+        <label class="wide">Steps, one per line (optional) <textarea name="steps" rows="5"></textarea></label>
+        <label class="wide">Storage (optional) <input name="storage" /></label>
+        <p id="recipe-message" class="wide problem" role="alert"></p>
+        <button id="recipe-cancel" type="button">Cancel</button>
+        <button class="primary">Save recipe</button>
+      </form>
+    </main>
+
+    <dialog id="pick-dialog" aria-label="Find a food">
+      <label>Find a food <input id="pick-search" type="search" autocomplete="off" /></label>
+      <div id="pick-recipes-section" hidden>
+        <h2>Your recipes</h2>
+        <ul id="pick-recipes" class="options"></ul>
+      </div>
+      <h2>Your foods</h2>
+      <p id="pick-mine-empty" hidden>No matches.</p>
+      <ul id="pick-mine" class="options"></ul>
+      <h2>USDA foods</h2>
+      <p id="pick-usda-message" role="status"></p>
+      <ul id="pick-usda" class="options"></ul>
+      <div class="actions">
+        <button id="pick-cancel" type="button">Cancel</button>
+        <button id="pick-manual" type="button">Enter from label</button>
+      </div>
+    </dialog>
+
+    <dialog id="food-dialog" aria-label="Add a food">
+      <form id="food-form">
+        <h2 class="wide">Add a food</h2>
+        <p id="food-message" class="wide" role="status"></p>
+        <label class="wide">Name <input name="name" autocomplete="off" required /></label>
+        <label>Category <select name="category"></select></label>
+        <label>Serving (g) <input name="serving" type="number" step="any" min="0.1" required /></label>
+        <label>Calories <input name="calories" type="number" step="any" min="0" required /></label>
+        <label>Protein (g) <input name="protein" type="number" step="any" min="0" required /></label>
+        <label>Carbs (g) <input name="carbs" type="number" step="any" min="0" required /></label>
+        <label>Fat (g) <input name="fat" type="number" step="any" min="0" required /></label>
+        <label>Fiber (g) <input name="fiber" type="number" step="any" min="0" /></label>
+        <label>Sugar (g) <input name="sugar" type="number" step="any" min="0" /></label>
+        <label>Sodium (mg) <input name="sodium" type="number" step="any" min="0" /></label>
+        <span></span>
+        <button id="food-cancel" type="button">Cancel</button>
+        <button class="primary">Save food</button>
+      </form>
+    </dialog>
+
+    <dialog id="amount-dialog" aria-labelledby="amount-title">
+      <form id="amount-form">
+        <h2 id="amount-title" class="wide"></h2>
+        <label>Amount <input id="amount-quantity" type="number" step="any" min="0" inputmode="decimal" /></label>
+        <label>Unit <select id="amount-unit"></select></label>
+        <p id="amount-preview" class="wide total" role="status"></p>
+        <label id="amount-pantry" class="wide check"><input id="amount-from-pantry" type="checkbox" /> From my pantry</label>
+        <p id="amount-note" class="wide note"></p>
+        <p id="amount-message" class="wide problem" role="alert"></p>
+        <button id="amount-cancel" type="button">Cancel</button>
+        <button id="amount-save" class="primary">Log it</button>
+      </form>
+    </dialog>
+
+    <dialog id="quick-dialog" aria-label="Quick entry">
+      <form id="quick-form">
+        <h2 class="wide">Quick entry</h2>
+        <p class="wide">Totals for everything you ate. Not saved to your foods. Blank protein, carbs or fat counts as 0.</p>
+        <label class="wide">What was it? <input name="name" autocomplete="off" required /></label>
+        <label class="wide">Calories <input name="calories" type="number" step="any" min="0" inputmode="decimal" required /></label>
+        <label>Protein (g) <input name="protein" type="number" step="any" min="0" inputmode="decimal" /></label>
+        <label>Carbs (g) <input name="carbs" type="number" step="any" min="0" inputmode="decimal" /></label>
+        <label>Fat (g) <input name="fat" type="number" step="any" min="0" inputmode="decimal" /></label>
+        <label>Fiber (g) <input name="fiber" type="number" step="any" min="0" inputmode="decimal" /></label>
+        <label>Sugar (g) <input name="sugar" type="number" step="any" min="0" inputmode="decimal" /></label>
+        <label>Sodium (mg) <input name="sodium" type="number" step="any" min="0" inputmode="decimal" /></label>
+        <p id="quick-message" class="wide problem" role="alert"></p>
+        <button id="quick-cancel" type="button">Cancel</button>
+        <button class="primary">Log it</button>
+      </form>
+    </dialog>
+
+    <dialog id="plan-dialog" aria-label="Choose recipes">
+      <h2>What are you making?</h2>
+      <p>Pick recipes and how many batches of each.</p>
+      <ul id="plan-recipes"></ul>
+      <p id="plan-message" class="problem" role="alert"></p>
+      <div class="actions">
+        <button id="plan-cancel" type="button">Cancel</button>
+        <button id="plan-save" type="button" class="primary">Make list</button>
+      </div>
+    </dialog>
+
+    <div id="notice" role="status" hidden></div>
+    <nav id="nav" aria-label="Screens" hidden>
+      <button id="nav-home" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-home" /></svg>Home</button>
+      <button id="nav-today" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-today" /></svg>Today</button>
+      <button id="nav-history" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-history" /></svg>History</button>
+      <button id="nav-pantry" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-pantry" /></svg>Pantry</button>
+      <button id="nav-library" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-library" /></svg>Library</button>
+    </nav>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
